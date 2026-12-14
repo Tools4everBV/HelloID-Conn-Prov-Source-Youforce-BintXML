@@ -1,5 +1,5 @@
 # Get the source data
-function Get-RAETXMLFunctions {
+function Get-YouforceXMLFunctions {
     param(
         [parameter(Mandatory = $true)]$XMLBasePath,
         [parameter(Mandatory = $true)]$FileFilter,
@@ -24,7 +24,7 @@ function Get-RAETXMLFunctions {
     }
 }
 
-function Get-RAETXMLDepartments {
+function Get-YouforceXMLDepartments {
     param(
         [parameter(Mandatory = $true)]$XMLBasePath,
         [parameter(Mandatory = $true)]$FileFilter,
@@ -49,7 +49,7 @@ function Get-RAETXMLDepartments {
     }
 }
 
-function Get-RAETXMLBAFiles {
+function Get-YouforceXMLBAFiles {
     param(
         [parameter(Mandatory = $true)]$XMLBasePath,
         [parameter(Mandatory = $true)]$functions,
@@ -258,13 +258,13 @@ $departments = New-Object System.Collections.ArrayList
 #$locations = Import-Csv -Path $locationCsv -Delimiter ";"
 
 Write-Verbose -Verbose "Parsing function file...";
-Get-RAETXMLFunctions -XMLBasePath $xmlPath -FileFilter "rst_functie_*.xml" ([ref]$functions)
+Get-YouforceXMLFunctions -XMLBasePath $xmlPath -FileFilter "rst_functie_*.xml" ([ref]$functions)
 
 Write-Verbose -Verbose "Parsing department file...";
-Get-RAETXMLDepartments -XMLBasePath $xmlPath -FileFilter "rst_orgeenheid_*.xml" ([ref]$departments)
+Get-YouforceXMLDepartments -XMLBasePath $xmlPath -FileFilter "rst_orgeenheid_*.xml" ([ref]$departments)
 
 Write-Verbose -Verbose "Parsing person/contracts files...";
-Get-RAETXMLBAFiles -XMLBasePath $xmlPath $functions $departments ([ref]$persons) ([ref]$contracts)
+Get-YouforceXMLBAFiles -XMLBasePath $xmlPath $functions $departments ([ref]$persons) ([ref]$contracts)
 
 # Group contracts on externalId
 $contracts = $contracts | Group-Object dv_persNrDV_identificatieDV -AsHashTable
