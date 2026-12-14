@@ -1,14 +1,14 @@
-# HelloID-Conn-Prov-Source-Raet-BintXML
+# HelloID-Conn-Prov-Source-Youforce-BintXML
 
 | :information_source: Information |
 |:---------------------------|
 | This repository contains the connector and configuration code only. The implementer is responsible to acquire the connection details such as username, password, certificate, etc. You might even need to sign a contract or agreement with the supplier before implementing this connector. Please contact the client's application manager to coordinate the connector requirements.       |
 <br />
 <p align="center">
-  <img src="https://www.tools4ever.nl/connector-logos/vismaraet-logo.png" width="500">
+  <img src="https://github.com/Tools4everBV/HelloID-Conn-Prov-Source-Youforce-BintXML/blob/main/Logo.png?raw=true">
 </p>
 
-HelloID provisioning source connector for Raet Bint XML
+HelloID provisioning source connector for Youforce Bint XML
  
 This connector can be used as an example for loading Bint XML files. This example has support for location enrichment via CSV and compiles a list of active departments and a list of active professions which are stored on the person.
 It is possible to specify whether positions have to be used.

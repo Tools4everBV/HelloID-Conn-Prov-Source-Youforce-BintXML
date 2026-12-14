@@ -1,4 +1,4 @@
-function Get-RAETXMLDepartments {
+function Get-YouforceXMLDepartments {
     param(
         [parameter(Mandatory = $true)]$XMLBasePath,
         [parameter(Mandatory = $true)]$FileFilter,
@@ -23,7 +23,7 @@ function Get-RAETXMLDepartments {
     }
 }
 
-function Get-RAETXMLManagers {
+function Get-YouforceXMLManagers {
     param(
         [parameter(Mandatory = $true)]$XMLBasePath,
         [parameter(Mandatory = $true)]$FileFilter,
@@ -68,8 +68,8 @@ $xmlPath = $($connectionSettings.xmlPath)
 # Get the source data
 $departments = New-Object System.Collections.ArrayList
 $managers = New-Object System.Collections.ArrayList
-Get-RAETXMLDepartments -XMLBasePath $xmlPath -FileFilter "rst_orgeenheid_*.xml" ([ref]$departments)
-Get-RAETXMLManagers -XMLBasePath $xmlPath -FileFilter "roltoewijzing_*.xml" -ManagerRoleCodes @("MGR") ([ref]$managers)
+Get-YouforceXMLDepartments -XMLBasePath $xmlPath -FileFilter "rst_orgeenheid_*.xml" ([ref]$departments)
+Get-YouforceXMLManagers -XMLBasePath $xmlPath -FileFilter "roltoewijzing_*.xml" -ManagerRoleCodes @("MGR") ([ref]$managers)
 
 # Group managers per OE
 $managers = $managers | Group-Object orgEenheidID -AsHashTable
